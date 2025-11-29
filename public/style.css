@@ -1,0 +1,172 @@
+/* Console fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400&family=JetBrains+Mono:wght@400&family=Source+Code+Pro:wght@400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Standard 16 terminal colors */
+    --black: #000000;
+    --red: #cc0000;
+    --green: #00cc00;
+    --yellow: #cccc00;
+    --blue: #0000cc;
+    --magenta: #cc00cc;
+    --cyan: #00cccc;
+    --white: #cccccc;
+    /* Bright variants */
+    --bright-black: #666666;
+    --bright-red: #ff0000;
+    --bright-green: #00ff00;
+    --bright-yellow: #ffff00;
+    --bright-blue: #0000ff;
+    --bright-magenta: #ff00ff;
+    --bright-cyan: #00ffff;
+    --bright-white: #ffffff;
+    
+    /* Terminal colors */
+    --bg: #000000;
+    --fg: #cccccc;
+}
+
+body {
+    background-color: var(--bg);
+    font-family: 'Fira Code', 'JetBrains Mono', 'Source Code Pro', 'Consolas', 'Monaco', 'Lucida Console', 'Courier New', monospace;
+    color: var(--fg);
+    min-height: 100vh;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#terminal {
+    width: 100%;
+    height: 100vh;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#output {
+    flex: 1;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#output .line {
+    margin-bottom: 1px;
+}
+
+#output .error {
+    color: var(--bright-red);
+}
+
+#output .success {
+    color: var(--bright-green);
+}
+
+#output .info {
+    color: var(--bright-cyan);
+}
+
+#output .warning {
+    color: var(--bright-yellow);
+}
+
+#output .prompt-line {
+    color: var(--bright-green);
+}
+
+#output .command-line {
+    color: var(--bright-white);
+}
+
+#output .system {
+    color: var(--bright-black);
+}
+
+#input-line {
+    display: flex;
+    align-items: center;
+    margin-top: 2px;
+    min-height: 20px;
+}
+
+#prompt {
+    color: var(--bright-green);
+    margin-right: 5px;
+    white-space: nowrap;
+}
+
+#input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--bright-white);
+    font-family: inherit;
+    font-size: inherit;
+    caret-color: var(--bright-white);
+}
+
+#input::placeholder {
+    color: var(--bright-black);
+}
+
+.login-prompt {
+    color: var(--bright-yellow);
+}
+
+.ascii-art {
+    color: var(--fg);
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+#terminal::-webkit-scrollbar {
+    width: 8px;
+}
+
+#terminal::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+#terminal::-webkit-scrollbar-thumb {
+    background: var(--bright-black);
+}
+
+#terminal::-webkit-scrollbar-thumb:hover {
+    background: var(--white);
+}
+
+::selection {
+    background: var(--bright-white);
+    color: var(--black);
+}
+
+.welcome-banner {
+    color: var(--bright-cyan);
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 12px;
+    }
+    
+    #terminal {
+        padding: 5px;
+    }
+    
+    .ascii-art {
+        font-size: 6px;
+    }
+}
+
+.hidden {
+    display: none;
+}
